@@ -159,25 +159,3 @@ Open **[http://localhost:3000](http://localhost:3000)** in your web browser.
 | **Admin** | `admin@capacityconnect.com` | `Admin@123` | `/login` &rarr; `/admin/dashboard` |
 | **Trainer** | `trainer@test.com` (or create via Register) | `Trainer@123` | `/login` &rarr; `/trainer/dashboard` |
 | **Student** | `student@test.com` (or create via Register) | `Student@123` | `/login` &rarr; `/student/dashboard` |
-
----
-
-## 7. Viva & Presentation Q&A Cheat Sheet
-
-**Q1: What is the MVC pattern and how is it used in this project?**
-> **Answer:** MVC separates application concerns:
-> - **Model (`config/db.js` & parameterized queries):** Handles database schema, relational queries, and data integrity.
-> - **View (`views/*.ejs`):** Handles presentation and UI rendering using Bootstrap 5.
-> - **Controller (`controllers/*`):** Handles business logic, validates input, interacts with the database, and renders views.
-
-**Q2: How does the system prevent SQL Injection?**
-> **Answer:** All database operations utilize parameterized queries with placeholders (`?`) provided by the `mysql2` driver (e.g., `db.query('SELECT * FROM users WHERE email = ?', [email])`). User input is never concatenated directly into SQL strings.
-
-**Q3: How are duplicate enrollments prevented?**
-> **Answer:** At the database level, the `enrollments` table has a composite unique constraint: `UNIQUE KEY unique_student_course (student_id, course_id)`. If an enrollment attempt is repeated, MySQL returns error code `1062 (ER_DUP_ENTRY)`, which the controller catches and handles gracefully without crashing.
-
-**Q4: How do you enforce authorization and prevent a student from accessing trainer/admin routes?**
-> **Answer:** Through Express role-based middleware in `middleware/auth.js`. Each route group is guarded by middleware functions (e.g., `isAuthenticated`, `isTrainer`, `isAdmin`). If an unauthorized user attempts direct URL navigation, they receive an HTTP 403 Access Denied status.
-
-**Q5: Why use a Connection Pool instead of a single MySQL connection?**
-> **Answer:** Creating and tearing down TCP connections to MySQL for every HTTP request is slow and resource-heavy. A connection pool (`mysql.createPool`) maintains reusable connections ready for concurrent requests, significantly improving performance and scalability.
