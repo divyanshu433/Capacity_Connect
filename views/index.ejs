@@ -1,0 +1,158 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+    <div class="col-lg-10 text-center py-4">
+        <!-- Hero Card -->
+        <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 mb-5 position-relative overflow-hidden">
+            
+            <!-- Interactive Cursor-Tracking Robot Companion -->
+            <div class="d-flex justify-content-center mb-2">
+                <div class="robot-interactive-wrapper" id="interactiveRobot" title="Click me!">
+                    <!-- Floating Speech Bubble -->
+                    <div class="robot-speech-bubble" id="robotSpeechBubble">
+                        Hi, I'm RoboConnect! Move your cursor 👀
+                    </div>
+
+                    <!-- SVG Robot Avatar -->
+                    <div class="robot-container" id="robotContainer">
+                        <svg viewBox="0 0 150 145" width="130" height="125" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Defs for glow filter -->
+                            <defs>
+                                <filter id="cyanGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feGaussianBlur stdDeviation="3" result="blur" />
+                                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                </filter>
+                            </defs>
+
+                            <!-- Neck & Floating Torso Base -->
+                            <g id="robotBody">
+                                <rect x="67" y="92" width="16" height="8" rx="3" fill="var(--indigo-primary)" opacity="0.8" />
+                                <!-- Torso -->
+                                <path d="M 46 98 Q 75 94 104 98 L 108 126 Q 75 132 42 126 Z" fill="var(--robot-body-color)" stroke="var(--robot-border-color)" stroke-width="2" />
+                                <!-- Core Power Indicator -->
+                                <circle cx="75" cy="112" r="7" fill="#6366f1" opacity="0.25" />
+                                <circle cx="75" cy="112" r="3.5" fill="#6366f1" />
+                                <!-- Floating Hands -->
+                                <ellipse cx="33" cy="112" rx="5" ry="8" fill="var(--indigo-primary)" opacity="0.7" />
+                                <ellipse cx="117" cy="112" rx="5" ry="8" fill="var(--indigo-primary)" opacity="0.7" />
+                            </g>
+
+                            <!-- Head Group (Tilts toward mouse) -->
+                            <g id="robotHead" class="robot-head-group">
+                                <!-- Antenna Stem -->
+                                <line x1="75" y1="28" x2="75" y2="14" stroke="var(--indigo-primary)" stroke-width="3" stroke-linecap="round" />
+                                <!-- Antenna Pulsing Light -->
+                                <circle class="robot-antenna-orb" cx="75" cy="11" r="6" fill="#06b6d4" />
+
+                                <!-- Ears / Side Bolts -->
+                                <rect x="23" y="48" width="7" height="22" rx="3.5" fill="var(--indigo-primary)" opacity="0.85" />
+                                <rect x="120" y="48" width="7" height="22" rx="3.5" fill="var(--indigo-primary)" opacity="0.85" />
+
+                                <!-- Head Shell -->
+                                <rect x="30" y="28" width="90" height="64" rx="22" fill="var(--robot-body-color)" stroke="var(--robot-border-color)" stroke-width="2" />
+
+                                <!-- Dark Visor Screen -->
+                                <rect x="38" y="36" width="74" height="42" rx="14" fill="#030712" stroke="rgba(99, 102, 241, 0.4)" stroke-width="1.5" />
+
+                                <!-- Eye Sockets & Digital Face with Blinking -->
+                                <g class="robot-eye-blinker">
+                                    <!-- Left Eye Socket -->
+                                    <circle cx="58" cy="56" r="11" fill="#080e1a" stroke="rgba(6, 182, 212, 0.35)" stroke-width="1.5" />
+                                    <!-- Left Pupil (Follows cursor) -->
+                                    <g id="robotPupilLeft" class="robot-pupil">
+                                        <circle cx="58" cy="56" r="6" fill="#06b6d4" filter="url(#cyanGlow)" />
+                                        <circle cx="56.5" cy="54.5" r="1.8" fill="#ffffff" />
+                                    </g>
+
+                                    <!-- Right Eye Socket -->
+                                    <circle cx="92" cy="56" r="11" fill="#080e1a" stroke="rgba(6, 182, 212, 0.35)" stroke-width="1.5" />
+                                    <!-- Right Pupil (Follows cursor) -->
+                                    <g id="robotPupilRight" class="robot-pupil">
+                                        <circle cx="92" cy="56" r="6" fill="#06b6d4" filter="url(#cyanGlow)" />
+                                        <circle cx="90.5" cy="54.5" r="1.8" fill="#ffffff" />
+                                    </g>
+
+                                    <!-- Digital Smile -->
+                                    <path d="M 69 69 Q 75 73 81 69" stroke="#06b6d4" stroke-width="2" fill="none" stroke-linecap="round" />
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <span class="badge bg-primary-subtle px-3 py-2 rounded-pill fw-semibold border">
+                    <i class="bi bi-lightning-charge-fill text-warning me-1"></i> Simple & Fast Role-Based LMS
+                </span>
+            </div>
+
+            <h1 class="display-4 fw-extrabold mb-3">
+                Connect. Learn. <span class="text-indigo">Succeed.</span>
+            </h1>
+            <p class="lead text-muted mx-auto mb-4" style="max-width: 680px;">
+                <strong>CAPACITY CONNECT</strong> bridges the gap between expert Trainers, motivated Students, and platform Administrators in a unified, modern learning environment.
+            </p>
+
+            <!-- Call to Action Buttons -->
+            <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+                <% if (!user) { %>
+                    <a href="/register" class="btn btn-primary btn-lg px-4 py-3 fw-semibold rounded-pill shadow">
+                        <i class="bi bi-rocket-takeoff me-2"></i> Join as Student or Trainer
+                    </a>
+                    <a href="/login" class="btn btn-outline-primary btn-lg px-4 py-3 fw-semibold rounded-pill">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Sign In to Account
+                    </a>
+                <% } else { %>
+                    <a href="<%= user.role === 'admin' ? '/admin/dashboard' : (user.role === 'trainer' ? '/trainer/dashboard' : '/student/dashboard') %>" class="btn btn-primary btn-lg px-4 py-3 fw-semibold rounded-pill shadow">
+                        <i class="bi bi-speedometer2 me-2"></i> Open <%= user.role.charAt(0).toUpperCase() + user.role.slice(1) %> Dashboard
+                    </a>
+                <% } %>
+            </div>
+
+            <!-- Role Highlight Grid -->
+            <div class="row g-3 text-start justify-content-center">
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 rounded-4 shadow-none border bg-light">
+                        <div class="brand-icon-wrapper mb-3" style="background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);">
+                            <i class="bi bi-person-workspace fs-5"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Trainer Portal</h5>
+                        <p class="small text-muted mb-0">Publish courses, track enrolled student rosters, and link YouTube lectures, Google Drive resources, and slide decks.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 rounded-4 shadow-none border bg-light">
+                        <div class="brand-icon-wrapper mb-3" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                            <i class="bi bi-mortarboard fs-5"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Student Portal</h5>
+                        <p class="small text-muted mb-0">Discover published courses, enroll with duplicate-proof protection, and access full course study rooms with one click.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 rounded-4 shadow-none border bg-light">
+                        <div class="brand-icon-wrapper mb-3" style="background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);">
+                            <i class="bi bi-shield-lock fs-5"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Admin Control</h5>
+                        <p class="small text-muted mb-0">Live aggregate platform counters, user directory moderation with role badges, and platform-wide course moderation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Stack Footer Bar -->
+            <div class="mt-4 pt-3 border-top d-flex flex-wrap justify-content-center align-items-center gap-2 small text-muted">
+                <span class="fw-semibold me-2">Core Tech Stack:</span>
+                <span class="badge bg-secondary-subtle border px-2 py-1">Node.js</span>
+                <span class="badge bg-secondary-subtle border px-2 py-1">Express.js</span>
+                <span class="badge bg-secondary-subtle border px-2 py-1">EJS</span>
+                <span class="badge bg-secondary-subtle border px-2 py-1">MySQL2 Pool</span>
+                <span class="badge bg-secondary-subtle border px-2 py-1">Bootstrap 5.3</span>
+                <span class="badge bg-secondary-subtle border px-2 py-1">bcryptjs</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

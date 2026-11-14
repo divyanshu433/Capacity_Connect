@@ -1,0 +1,87 @@
+<%- include('../partials/header') %>
+
+<div class="row">
+    <div class="col-12">
+        <!-- Header -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div>
+                <span class="badge bg-primary-subtle px-3 py-1 rounded-pill small border mb-1">Explore Education</span>
+                <h2 class="fw-bold mb-0">Course Catalog</h2>
+                <p class="text-muted small mb-0">Discover and enroll in courses published by our certified trainers.</p>
+            </div>
+            <a href="/student/dashboard" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                <i class="bi bi-bookmark-check me-1"></i> My Enrolled Courses
+            </a>
+        </div>
+
+        <!-- Feedback Alerts -->
+        <% if (success) { %>
+            <div class="alert alert-success alert-dismissible fade show border-0 py-2 shadow-sm" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i><%= success %>
+                <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+        <% if (error) { %>
+            <div class="alert alert-danger alert-dismissible fade show border-0 py-2 shadow-sm" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i><%= error %>
+                <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+
+        <!-- Catalog Grid -->
+        <% if (courses.length === 0) { %>
+            <div class="card border-0 shadow-lg rounded-4 p-5 text-center my-3">
+                <div class="text-muted mb-3">
+                    <i class="bi bi-inbox display-3"></i>
+                </div>
+                <h4 class="fw-bold">No courses available yet</h4>
+                <p class="text-muted mb-0">Trainers are currently drafting courses. Please check back soon!</p>
+            </div>
+        <% } else { %>
+            <div class="row g-3">
+                <% courses.forEach(course => { %>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow rounded-4 d-flex flex-column">
+                            <div class="card-body p-4 d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge bg-primary-subtle border px-2 py-1 rounded-pill small">
+                                        <i class="bi bi-person-fill me-1"></i><%= course.trainer_name %>
+                                    </span>
+                                    <span class="badge bg-success-subtle border px-2 py-1">
+                                        <i class="bi bi-link-45deg text-success me-1"></i> <%= course.material_count %> <%= course.material_count === 1 ? 'Resource' : 'Resources' %>
+                                    </span>
+                                </div>
+
+                                <h5 class="fw-bold mb-2"><%= course.title %></h5>
+                                <p class="text-muted small flex-grow-1">
+                                    <%= course.description && course.description.trim() ? course.description : 'No detailed description provided.' %>
+                                </p>
+
+                                <div class="pt-3 border-top mt-2">
+                                    <% if (course.is_enrolled > 0) { %>
+                                        <div class="d-flex gap-2 align-items-center">
+                                            <span class="badge bg-success-subtle border px-3 py-2 rounded-pill flex-grow-1 text-center">
+                                                <i class="bi bi-check-circle-fill me-1"></i> Already Enrolled
+                                            </span>
+                                            <a href="/student/course/<%= course.id %>" class="btn btn-outline-success btn-sm px-3 py-2 fw-semibold rounded-pill">
+                                                Open
+                                            </a>
+                                        </div>
+                                    <% } else { %>
+                                        <form action="/student/enroll/<%= course.id %>" method="POST" class="m-0">
+                                            <button type="submit" class="btn btn-primary w-100 fw-semibold rounded-pill shadow py-2">
+                                                <i class="bi bi-bookmark-plus me-1"></i> Enroll in Course
+                                            </button>
+                                        </form>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

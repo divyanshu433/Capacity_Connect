@@ -1,0 +1,102 @@
+<%- include('../partials/header') %>
+
+<div class="row">
+    <div class="col-12">
+        <!-- Header -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div class="d-flex align-items-center gap-3">
+                <a href="/admin/dashboard" class="btn btn-outline-secondary btn-sm rounded-circle p-2" title="Back to Dashboard">
+                    <i class="bi bi-arrow-left"></i>
+                </a>
+                <div>
+                    <span class="badge bg-danger-subtle px-3 py-1 rounded-pill small border mb-1">Administrative Moderation</span>
+                    <h2 class="fw-bold mb-0">Platform Course Moderation</h2>
+                    <p class="text-muted small mb-0">Total Courses: <strong><%= courses.length %></strong></p>
+                </div>
+            </div>
+            <a href="/admin/users" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                <i class="bi bi-people me-1"></i> View All Users
+            </a>
+        </div>
+
+        <!-- Feedback Alerts -->
+        <% if (success) { %>
+            <div class="alert alert-success alert-dismissible fade show border-0 py-2 shadow-sm" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i><%= success %>
+                <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+        <% if (error) { %>
+            <div class="alert alert-danger alert-dismissible fade show border-0 py-2 shadow-sm" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i><%= error %>
+                <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+
+        <!-- Courses Table Card -->
+        <% if (courses.length === 0) { %>
+            <div class="card border-0 shadow-lg rounded-4 p-5 text-center my-3">
+                <div class="text-muted mb-3"><i class="bi bi-journal-x display-3"></i></div>
+                <h4 class="fw-bold">No courses found</h4>
+                <p class="text-muted mb-0">No trainer has created any courses on the platform yet.</p>
+            </div>
+        <% } else { %>
+            <div class="card border-0 shadow rounded-4 overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-4" style="width: 70px;">ID</th>
+                                <th>Course Title & Description</th>
+                                <th>Trainer</th>
+                                <th class="text-center">Students</th>
+                                <th class="text-center">Materials</th>
+                                <th>Created</th>
+                                <th class="text-end pe-4" style="width: 120px;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% courses.forEach(c => { %>
+                                <tr>
+                                    <td class="ps-4 fw-semibold text-muted">#<%= c.id %></td>
+                                    <td>
+                                        <div class="fw-bold"><%= c.title %></div>
+                                        <div class="text-muted small text-truncate" style="max-width: 380px;">
+                                            <%= c.description && c.description.trim() ? c.description : 'No description provided.' %>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="fw-semibold"><%= c.trainer_name %></div>
+                                        <div class="text-muted small"><%= c.trainer_email %></div>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-primary-subtle border px-2 py-1">
+                                            <i class="bi bi-people-fill text-indigo me-1"></i><%= c.student_count %>
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-success-subtle border px-2 py-1">
+                                            <i class="bi bi-link-45deg text-success me-1"></i><%= c.material_count %>
+                                        </span>
+                                    </td>
+                                    <td class="text-muted small">
+                                        <%= new Date(c.created_at).toLocaleDateString() %>
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <form action="/admin/courses/delete/<%= c.id %>" method="POST" onsubmit="return confirm('Are you sure you want to remove course <%= c.title %>? All enrolled students and attached materials will also be deleted permanently.');" class="m-0">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3" title="Delete Course">
+                                                <i class="bi bi-trash"></i> Delete
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

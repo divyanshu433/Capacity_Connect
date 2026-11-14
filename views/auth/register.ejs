@@ -1,0 +1,75 @@
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center mt-3">
+    <div class="col-md-7 col-lg-6">
+        <div class="card shadow-lg border-0 rounded-4 p-4 p-md-5">
+            <div class="text-center mb-4">
+                <div class="brand-icon-wrapper mx-auto mb-3" style="width: 52px; height: 52px; font-size: 24px;">
+                    <i class="bi bi-person-plus-fill"></i>
+                </div>
+                <h3 class="fw-bold mb-1">Create Account</h3>
+                <p class="text-muted small">Join Capacity Connect as a Student or Trainer</p>
+            </div>
+
+            <!-- Error Notification -->
+            <% if (error) { %>
+                <div class="alert alert-danger alert-dismissible fade show border-0 py-2 shadow-sm" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i><%= error %>
+                    <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button>
+                </div>
+            <% } %>
+
+            <!-- Register Form -->
+            <form action="/register" method="POST" novalidate>
+                <div class="mb-3">
+                    <label for="name" class="form-label small">Full Name</label>
+                    <div class="input-group">
+                        <span class="input-group-text border-end-0"><i class="bi bi-person text-muted"></i></span>
+                        <input type="text" class="form-control border-start-0 ps-0" id="name" name="name" placeholder="John Doe" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label small">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text border-end-0"><i class="bi bi-envelope text-muted"></i></span>
+                        <input type="email" class="form-control border-start-0 ps-0" id="email" name="email" placeholder="name@example.com" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label small">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text border-end-0"><i class="bi bi-key text-muted"></i></span>
+                        <input type="password" class="form-control border-start-0 ps-0" id="password" name="password" placeholder="Create a strong password" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="role" class="form-label small">Choose Your Role</label>
+                    <div class="input-group">
+                        <span class="input-group-text border-end-0"><i class="bi bi-mortarboard text-muted"></i></span>
+                        <select class="form-select border-start-0 ps-0" id="role" name="role" required>
+                            <option value="student" selected>Student (Browse & Enroll in Courses)</option>
+                            <option value="trainer">Trainer (Create & Manage Courses)</option>
+                        </select>
+                    </div>
+                    <div class="form-text small text-muted mt-2">
+                        <i class="bi bi-shield-check text-success me-1"></i> Security Note: Admin accounts are protected and cannot be created via public registration.
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold rounded-pill shadow">
+                    <i class="bi bi-check2-circle me-1"></i> Register & Enter
+                </button>
+            </form>
+
+            <div class="text-center mt-4 pt-3 border-top">
+                <span class="small text-muted">Already registered? </span>
+                <a href="/login" class="small fw-semibold text-indigo text-decoration-none">Sign In here</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

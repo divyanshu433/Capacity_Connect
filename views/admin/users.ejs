@@ -1,0 +1,98 @@
+<%- include('../partials/header') %>
+
+<div class="row">
+    <div class="col-12">
+        <!-- Header -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div class="d-flex align-items-center gap-3">
+                <a href="/admin/dashboard" class="btn btn-outline-secondary btn-sm rounded-circle p-2" title="Back to Dashboard">
+                    <i class="bi bi-arrow-left"></i>
+                </a>
+                <div>
+                    <span class="badge bg-danger-subtle px-3 py-1 rounded-pill small border mb-1">Administrative Directory</span>
+                    <h2 class="fw-bold mb-0">Platform User Directory</h2>
+                    <p class="text-muted small mb-0">Total Accounts: <strong><%= users.length %></strong></p>
+                </div>
+            </div>
+            <a href="/admin/courses" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                <i class="bi bi-journal-text me-1"></i> View All Courses
+            </a>
+        </div>
+
+        <!-- Feedback Alerts -->
+        <% if (success) { %>
+            <div class="alert alert-success alert-dismissible fade show border-0 py-2 shadow-sm" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i><%= success %>
+                <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+        <% if (error) { %>
+            <div class="alert alert-danger alert-dismissible fade show border-0 py-2 shadow-sm" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i><%= error %>
+                <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+
+        <!-- Users Table Card -->
+        <div class="card border-0 shadow rounded-4 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-4" style="width: 70px;">ID</th>
+                            <th>Full Name</th>
+                            <th>Email Address</th>
+                            <th>Role</th>
+                            <th>Registered Date</th>
+                            <th class="text-end pe-4" style="width: 120px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% users.forEach(u => { %>
+                            <tr>
+                                <td class="ps-4 fw-semibold text-muted">#<%= u.id %></td>
+                                <td>
+                                    <div class="fw-bold"><%= u.name %></div>
+                                </td>
+                                <td>
+                                    <span class="text-muted"><%= u.email %></span>
+                                </td>
+                                <td>
+                                    <% if (u.role === 'admin') { %>
+                                        <span class="badge bg-danger-subtle border px-2 py-1 text-uppercase fw-semibold">
+                                            <i class="bi bi-shield-lock-fill me-1"></i> Admin
+                                        </span>
+                                    <% } else if (u.role === 'trainer') { %>
+                                        <span class="badge bg-primary-subtle border px-2 py-1 text-uppercase fw-semibold">
+                                            <i class="bi bi-person-workspace me-1"></i> Trainer
+                                        </span>
+                                    <% } else { %>
+                                        <span class="badge bg-success-subtle border px-2 py-1 text-uppercase fw-semibold">
+                                            <i class="bi bi-mortarboard-fill me-1"></i> Student
+                                        </span>
+                                    <% } %>
+                                </td>
+                                <td class="text-muted small">
+                                    <%= new Date(u.created_at).toLocaleDateString() %>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <% if (u.id === currentAdminId) { %>
+                                        <span class="badge bg-secondary-subtle border px-2 py-1">You (Active)</span>
+                                    <% } else { %>
+                                        <form action="/admin/users/delete/<%= u.id %>" method="POST" onsubmit="return confirm('Are you sure you want to delete user <%= u.name %>? If they are a trainer or student, all their associated courses and enrollments will also be permanently deleted.');" class="m-0">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3" title="Delete User">
+                                                <i class="bi bi-trash"></i> Delete
+                                            </button>
+                                        </form>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,82 @@
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <!-- Top Course Banner -->
+        <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 mb-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-3 mb-3">
+                <div>
+                    <a href="/student/dashboard" class="btn btn-outline-secondary btn-sm rounded-pill px-3 mb-3">
+                        <i class="bi bi-arrow-left me-1"></i> Back to My Courses
+                    </a>
+                    <span class="badge bg-success-subtle border px-3 py-1 rounded-pill small d-block d-md-inline-block mb-2">
+                        <i class="bi bi-check-circle-fill me-1"></i> Enrolled Student Access
+                    </span>
+                    <h2 class="fw-bold mb-2"><%= course.title %></h2>
+                    <div class="d-flex flex-wrap gap-2 align-items-center text-muted small">
+                        <span><i class="bi bi-person-fill text-indigo me-1"></i> Trainer: <strong><%= course.trainer_name %></strong> (<%= course.trainer_email %>)</span>
+                        <span>&bull;</span>
+                        <span><i class="bi bi-calendar-event me-1"></i> Enrolled: <%= new Date(course.enrolled_at).toLocaleDateString() %></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-3 bg-light rounded-3 border">
+                <h6 class="fw-bold mb-1">Course Description</h6>
+                <p class="mb-0 text-muted small">
+                    <%= course.description && course.description.trim() ? course.description : 'No detailed description provided by the trainer.' %>
+                </p>
+            </div>
+        </div>
+
+        <!-- Learning Materials Section -->
+        <div class="card border-0 shadow rounded-4 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="fw-bold mb-0">
+                    <i class="bi bi-collection-play-fill text-indigo me-2"></i>Learning Materials & External Resources
+                </h4>
+                <span class="badge bg-secondary-subtle border">Total Resources: <%= materials.length %></span>
+            </div>
+
+            <% if (materials.length === 0) { %>
+                <div class="text-center py-5">
+                    <div class="text-muted mb-2"><i class="bi bi-folder2-open fs-1"></i></div>
+                    <h5 class="fw-bold">No materials uploaded yet</h5>
+                    <p class="text-muted small mb-0">Your trainer hasn't attached links to this course yet. Please check back later!</p>
+                </div>
+            <% } else { %>
+                <p class="text-muted small mb-3">
+                    Click any resource link below to open video lectures, documentation, or study notes in a new browser tab.
+                </p>
+
+                <div class="list-group list-group-flush border-top">
+                    <% materials.forEach((item, index) => { %>
+                        <div class="list-group-item px-0 py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 bg-transparent border-bottom">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="brand-icon-wrapper" style="width: 36px; height: 36px; min-width: 36px; border-radius: 8px;">
+                                    <%= index + 1 %>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1"><%= item.title %></h6>
+                                    <div class="text-muted small text-truncate" style="max-width: 500px;">
+                                        <i class="bi bi-link-45deg me-1"></i><%= item.url %>
+                                    </div>
+                                    <div class="text-muted opacity-75" style="font-size: 11px;">
+                                        Uploaded: <%= new Date(item.created_at).toLocaleDateString() %>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <a href="<%= item.url %>" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm px-4 py-2 rounded-pill fw-semibold shadow-sm">
+                                    <i class="bi bi-box-arrow-up-right me-1"></i> Open Resource
+                                </a>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

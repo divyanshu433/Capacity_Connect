@@ -1,0 +1,515 @@
+/* ====================================================================
+   CAPACITY CONNECT - DUAL THEME STYLESHEET (DARK & LIGHT MODES)
+   High-contrast, polished typography & responsive layouts
+   ==================================================================== */
+
+/* --------------------------------------------------------------------
+   1. Dark Theme Palette
+   -------------------------------------------------------------------- */
+[data-bs-theme="dark"] {
+    --bg-base: #090d16;
+    --bg-surface: #111726;
+    --bg-surface-elevated: #161f33;
+    --bg-input: #141c2e;
+    
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-glow: rgba(99, 102, 241, 0.35);
+
+    --text-high: #f8fafc;
+    --text-medium: #94a3b8;
+    --text-low: #64748b;
+
+    --navbar-bg: rgba(9, 13, 22, 0.88);
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    --card-shadow-hover: 0 12px 30px -10px rgba(99, 102, 241, 0.25);
+
+    --bg-gradient: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.06) 0px, transparent 50%);
+
+    --robot-body-color: #1e293b;
+    --robot-border-color: rgba(99, 102, 241, 0.5);
+    --robot-bubble-bg: #161f33;
+}
+
+/* --------------------------------------------------------------------
+   2. Light Theme Palette (High-Contrast & Crisp)
+   -------------------------------------------------------------------- */
+[data-bs-theme="light"] {
+    --bg-base: #f1f5f9;
+    --bg-surface: #ffffff;
+    --bg-surface-elevated: #f8fafc;
+    --bg-input: #ffffff;
+    
+    --border-subtle: rgba(0, 0, 0, 0.09);
+    --border-glow: rgba(99, 102, 241, 0.4);
+
+    --text-high: #0f172a;       /* Deep slate black for absolute readability */
+    --text-medium: #334155;     /* High-contrast readable body text */
+    --text-low: #64748b;        /* Crisp secondary captions */
+
+    --navbar-bg: rgba(255, 255, 255, 0.92);
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    --card-shadow-hover: 0 12px 25px -8px rgba(99, 102, 241, 0.18);
+
+    --bg-gradient: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.04) 0px, transparent 50%);
+
+    --robot-body-color: #e2e8f0;
+    --robot-border-color: rgba(99, 102, 241, 0.4);
+    --robot-bubble-bg: #ffffff;
+}
+
+/* Common Brand Colors */
+:root {
+    --indigo-primary: #6366f1;
+    --indigo-hover: #4f46e5;
+    --indigo-glow: rgba(99, 102, 241, 0.25);
+    
+    --emerald-accent: #10b981;
+    --cyan-accent: #06b6d4;
+    --amber-accent: #f59e0b;
+    --rose-accent: #f43f5e;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-base);
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-medium);
+    min-height: 100vh;
+    letter-spacing: -0.01em;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* --------------------------------------------------------------------
+   Typography & Contrast Overrides
+   -------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6, .text-dark {
+    color: var(--text-high) !important;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+[data-bs-theme="light"] .text-light {
+    color: var(--text-high) !important;
+}
+
+.text-indigo {
+    color: var(--indigo-primary) !important;
+}
+
+.text-muted {
+    color: var(--text-low) !important;
+}
+
+.form-label, label {
+    color: var(--text-high) !important;
+    font-weight: 600 !important;
+}
+
+/* --------------------------------------------------------------------
+   Navigation Bar
+   -------------------------------------------------------------------- */
+.custom-navbar {
+    background: var(--navbar-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.85rem 0;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.brand-icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px var(--indigo-glow);
+}
+
+.brand-glow {
+    letter-spacing: 0.5px;
+    font-size: 1.15rem;
+    color: var(--text-high) !important;
+}
+
+.nav-link-custom {
+    color: var(--text-medium) !important;
+    font-weight: 500;
+    font-size: 0.92rem;
+    padding: 0.5rem 0.85rem !important;
+    border-radius: 8px;
+    transition: all 0.15s ease-in-out;
+}
+
+.nav-link-custom:hover {
+    color: var(--text-high) !important;
+    background: var(--bg-surface-elevated);
+}
+
+.theme-toggle-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface-elevated);
+    color: var(--text-high);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+    border-color: var(--indigo-primary);
+    transform: rotate(15deg);
+    box-shadow: 0 2px 8px var(--indigo-glow);
+}
+
+.user-role-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.35rem 0.75rem;
+    border-radius: 50rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.role-admin {
+    background: rgba(244, 63, 94, 0.15);
+    color: #f43f5e;
+    border: 1px solid rgba(244, 63, 94, 0.35);
+}
+
+.role-trainer {
+    background: rgba(99, 102, 241, 0.15);
+    color: #6366f1;
+    border: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.role-student {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+/* --------------------------------------------------------------------
+   Cards & Containers
+   -------------------------------------------------------------------- */
+.card, .bg-white {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 1rem !important;
+    box-shadow: var(--card-shadow) !important;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                border-color 0.2s ease;
+}
+
+.card:hover {
+    border-color: var(--border-glow) !important;
+    box-shadow: var(--card-shadow-hover) !important;
+    transform: translateY(-3px);
+}
+
+.bg-light {
+    background-color: var(--bg-surface-elevated) !important;
+    border: 1px solid var(--border-subtle);
+}
+
+/* --------------------------------------------------------------------
+   Buttons & Accents
+   -------------------------------------------------------------------- */
+.btn-indigo, .btn-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: 0 4px 14px var(--indigo-glow);
+    transition: all 0.2s ease;
+}
+
+.btn-indigo:hover, .btn-primary:hover {
+    background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    transform: translateY(-1px);
+}
+
+.btn-outline-primary {
+    color: var(--indigo-primary) !important;
+    border-color: rgba(99, 102, 241, 0.4) !important;
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.btn-outline-primary:hover {
+    background: var(--indigo-primary) !important;
+    color: #ffffff !important;
+    border-color: var(--indigo-primary) !important;
+}
+
+.btn-outline-secondary {
+    color: var(--text-medium) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+.btn-outline-secondary:hover {
+    background: var(--bg-surface-elevated) !important;
+    color: var(--text-high) !important;
+}
+
+.btn-outline-danger {
+    color: var(--rose-accent) !important;
+    border-color: rgba(244, 63, 94, 0.35) !important;
+    background: rgba(244, 63, 94, 0.06);
+}
+
+.btn-outline-danger:hover {
+    background: var(--rose-accent) !important;
+    color: #ffffff !important;
+    border-color: var(--rose-accent) !important;
+}
+
+.btn-outline-success {
+    color: var(--emerald-accent) !important;
+    border-color: rgba(16, 185, 129, 0.35) !important;
+    background: rgba(16, 185, 129, 0.06);
+}
+
+.btn-outline-success:hover {
+    background: var(--emerald-accent) !important;
+    color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------
+   Form Controls & Inputs
+   -------------------------------------------------------------------- */
+.form-control, .form-select, .input-group-text {
+    background-color: var(--bg-input) !important;
+    border: 1px solid var(--border-subtle) !important;
+    color: var(--text-high) !important;
+    border-radius: 0.65rem;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--bg-surface) !important;
+    border-color: var(--indigo-primary) !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25) !important;
+    color: var(--text-high) !important;
+}
+
+.form-control::placeholder {
+    color: var(--text-low) !important;
+}
+
+.input-group-text {
+    color: var(--text-medium) !important;
+    background-color: var(--bg-surface-elevated) !important;
+}
+
+/* --------------------------------------------------------------------
+   Tables
+   -------------------------------------------------------------------- */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-medium);
+    border-color: var(--border-subtle) !important;
+}
+
+.table thead th, .table-light {
+    background-color: var(--bg-surface-elevated) !important;
+    color: var(--text-high) !important;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+.table tbody tr {
+    transition: background-color 0.15s ease;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.table tbody tr:hover {
+    background-color: var(--bg-surface-elevated) !important;
+}
+
+/* --------------------------------------------------------------------
+   Alerts & Feedback
+   -------------------------------------------------------------------- */
+.alert {
+    border-radius: 0.75rem !important;
+    backdrop-filter: blur(8px);
+}
+
+.alert-success {
+    background: rgba(16, 185, 129, 0.12) !important;
+    border: 1px solid rgba(16, 185, 129, 0.3) !important;
+    color: var(--emerald-accent) !important;
+}
+
+.alert-danger {
+    background: rgba(244, 63, 94, 0.12) !important;
+    border: 1px solid rgba(244, 63, 94, 0.3) !important;
+    color: var(--rose-accent) !important;
+}
+
+.alert-info {
+    background: rgba(6, 182, 212, 0.12) !important;
+    border: 1px solid rgba(6, 182, 212, 0.3) !important;
+    color: var(--cyan-accent) !important;
+}
+
+/* --------------------------------------------------------------------
+   Pills & Subtle Badges
+   -------------------------------------------------------------------- */
+.bg-primary-subtle {
+    background-color: rgba(99, 102, 241, 0.12) !important;
+    color: var(--indigo-primary) !important;
+    border-color: rgba(99, 102, 241, 0.3) !important;
+}
+
+.bg-success-subtle {
+    background-color: rgba(16, 185, 129, 0.12) !important;
+    color: var(--emerald-accent) !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+.bg-danger-subtle {
+    background-color: rgba(244, 63, 94, 0.12) !important;
+    color: var(--rose-accent) !important;
+    border-color: rgba(244, 63, 94, 0.3) !important;
+}
+
+.bg-info-subtle {
+    background-color: rgba(6, 182, 212, 0.12) !important;
+    color: var(--cyan-accent) !important;
+    border-color: rgba(6, 182, 212, 0.3) !important;
+}
+
+.bg-warning-subtle {
+    background-color: rgba(245, 158, 11, 0.12) !important;
+    color: var(--amber-accent) !important;
+    border-color: rgba(245, 158, 11, 0.3) !important;
+}
+
+.bg-secondary-subtle {
+    background-color: var(--bg-surface-elevated) !important;
+    color: var(--text-medium) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+/* --------------------------------------------------------------------
+   INTERACTIVE MASCOT ROBOT STYLES
+   -------------------------------------------------------------------- */
+.robot-interactive-wrapper {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    user-select: none;
+    margin-bottom: 0.75rem;
+}
+
+.robot-container {
+    display: inline-block;
+    animation: floatRobot 3.5s ease-in-out infinite;
+    transform-origin: center bottom;
+}
+
+@keyframes floatRobot {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.robot-head-group {
+    transition: transform 0.08s ease-out;
+    transform-origin: 75px 65px;
+}
+
+.robot-pupil {
+    transition: transform 0.06s ease-out;
+}
+
+.robot-eye-blinker {
+    animation: eyeBlink 4s infinite ease-in-out;
+    transform-origin: 75px 56px;
+}
+
+@keyframes eyeBlink {
+    0%, 92%, 100% {
+        transform: scaleY(1);
+    }
+    96% {
+        transform: scaleY(0.1);
+    }
+}
+
+.robot-antenna-orb {
+    animation: pulseAntenna 2s infinite ease-in-out;
+}
+
+@keyframes pulseAntenna {
+    0%, 100% {
+        opacity: 0.75;
+        r: 6px;
+        filter: drop-shadow(0 0 4px #06b6d4);
+    }
+    50% {
+        opacity: 1;
+        r: 7.5px;
+        filter: drop-shadow(0 0 10px #06b6d4);
+    }
+}
+
+/* Robot Speech Bubble */
+.robot-speech-bubble {
+    position: absolute;
+    top: -38px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--robot-bubble-bg);
+    border: 1px solid var(--border-glow);
+    color: var(--text-high);
+    padding: 0.35rem 0.85rem;
+    border-radius: 50rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+    transition: all 0.25s ease;
+}
+
+.robot-speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px 6px 0;
+    border-style: solid;
+    border-color: var(--robot-bubble-bg) transparent transparent;
+    display: block;
+    width: 0;
+}
+
+/* --------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------- */
+footer {
+    background: var(--navbar-bg) !important;
+    border-top: 1px solid var(--border-subtle);
+}

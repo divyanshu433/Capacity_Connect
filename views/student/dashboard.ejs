@@ -1,0 +1,82 @@
+<%- include('../partials/header') %>
+
+<div class="row">
+    <div class="col-12">
+        <!-- Dashboard Header -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div>
+                <span class="badge bg-success-subtle px-3 py-1 rounded-pill small border mb-1">Student Learning Portal</span>
+                <h2 class="fw-bold mb-0">My Enrolled Courses</h2>
+                <p class="text-muted small mb-0">Student: <strong><%= user.name %></strong> &bull; Continue your learning journey</p>
+            </div>
+            <a href="/student/browse" class="btn btn-primary px-4 py-2 fw-semibold rounded-pill shadow">
+                <i class="bi bi-compass me-1"></i> Browse More Courses
+            </a>
+        </div>
+
+        <!-- Feedback Alerts -->
+        <% if (success) { %>
+            <div class="alert alert-success alert-dismissible fade show border-0 py-2 shadow-sm" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i><%= success %>
+                <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+        <% if (error) { %>
+            <div class="alert alert-danger alert-dismissible fade show border-0 py-2 shadow-sm" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i><%= error %>
+                <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+
+        <!-- Enrolled Courses Grid -->
+        <% if (courses.length === 0) { %>
+            <div class="card border-0 shadow-lg rounded-4 p-5 text-center my-3">
+                <div class="brand-icon-wrapper mx-auto mb-3" style="width: 60px; height: 60px; font-size: 28px; background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                    <i class="bi bi-mortarboard"></i>
+                </div>
+                <h4 class="fw-bold">You are not enrolled in any courses yet</h4>
+                <p class="text-muted mb-4">Discover courses published by industry instructors and start learning right now.</p>
+                <div>
+                    <a href="/student/browse" class="btn btn-primary px-4 py-2 fw-semibold rounded-pill shadow">
+                        <i class="bi bi-compass me-1"></i> Browse Course Catalog
+                    </a>
+                </div>
+            </div>
+        <% } else { %>
+            <div class="row g-3">
+                <% courses.forEach(course => { %>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow rounded-4 d-flex flex-column">
+                            <div class="card-body p-4 d-flex flex-column">
+                                <div class="mb-2">
+                                    <span class="badge bg-primary-subtle border px-2 py-1 rounded-pill small">
+                                        <i class="bi bi-person-fill me-1"></i>Trainer: <%= course.trainer_name %>
+                                    </span>
+                                </div>
+                                <h5 class="fw-bold mb-2"><%= course.title %></h5>
+                                <p class="text-muted small flex-grow-1">
+                                    <%= course.description && course.description.trim() ? course.description : 'No detailed description provided.' %>
+                                </p>
+
+                                <div class="d-flex justify-content-between align-items-center my-3 pt-2 border-top">
+                                    <span class="badge bg-success-subtle border px-2 py-1">
+                                        <i class="bi bi-link-45deg text-success me-1"></i> <%= course.material_count %> <%= course.material_count === 1 ? 'Resource' : 'Resources' %>
+                                    </span>
+                                    <span class="small text-muted">
+                                        Joined: <%= new Date(course.enrolled_at).toLocaleDateString() %>
+                                    </span>
+                                </div>
+
+                                <a href="/student/course/<%= course.id %>" class="btn btn-outline-success w-100 fw-semibold rounded-pill py-2 shadow-sm">
+                                    <i class="bi bi-collection-play-fill me-1"></i> Open Study Room
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

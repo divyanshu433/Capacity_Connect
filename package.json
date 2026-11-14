@@ -1,0 +1,23 @@
+{
+  "name": "capacity-connect",
+  "version": "1.0.0",
+  "description": "A simple role-based Learning Management System (LMS)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node database/init-db.js",
+    "test-db": "node database/test-db.js",
+    "seed": "node database/seed.js"
+  },
+  "keywords": ["lms", "capacity-connect", "express", "ejs", "mysql"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "mysql2": "^3.12.0"
+  }
+}

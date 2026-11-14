@@ -1,0 +1,112 @@
+<%- include('../partials/header') %>
+
+<div class="row">
+    <div class="col-12">
+        <!-- Header -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+            <div class="d-flex align-items-center gap-3">
+                <a href="/trainer/dashboard" class="btn btn-outline-secondary btn-sm rounded-circle p-2" title="Back to Dashboard">
+                    <i class="bi bi-arrow-left"></i>
+                </a>
+                <div>
+                    <span class="badge bg-primary-subtle border px-2 py-1 rounded-pill small">
+                        Course Materials Manager
+                    </span>
+                    <h3 class="fw-bold mb-0 mt-1"><%= course.title %></h3>
+                </div>
+            </div>
+            <a href="/trainer/dashboard" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                <i class="bi bi-collection-play me-1"></i> Back to My Courses
+            </a>
+        </div>
+
+        <!-- Feedback Alerts -->
+        <% if (success) { %>
+            <div class="alert alert-success alert-dismissible fade show border-0 py-2 shadow-sm" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i><%= success %>
+                <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+        <% if (error) { %>
+            <div class="alert alert-danger alert-dismissible fade show border-0 py-2 shadow-sm" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i><%= error %>
+                <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+
+        <div class="row g-4">
+            <!-- Add Material Form Card -->
+            <div class="col-lg-5">
+                <div class="card border-0 shadow rounded-4 p-4">
+                    <h5 class="fw-bold mb-2">
+                        <i class="bi bi-plus-circle text-indigo me-2"></i>Add Resource URL
+                    </h5>
+                    <p class="text-muted small mb-3">
+                        Attach YouTube videos, Google Drive links, GitHub repositories, or PDF URLs for enrolled students.
+                    </p>
+
+                    <form action="/trainer/course/<%= course.id %>/materials/add" method="POST">
+                        <div class="mb-3">
+                            <label for="title" class="form-label small">Material Title *</label>
+                            <input type="text" class="form-control" id="title" name="title" placeholder="e.g., Module 1: Introduction Video" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="url" class="form-label small">Resource Web URL *</label>
+                            <input type="url" class="form-control" id="url" name="url" placeholder="https://youtube.com/... or https://drive.google.com/..." required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold rounded-pill shadow">
+                            <i class="bi bi-link-45deg me-1"></i> Add Resource Link
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Existing Materials List Card -->
+            <div class="col-lg-7">
+                <div class="card border-0 shadow rounded-4 p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0">
+                            <i class="bi bi-collection-play-fill text-success me-2"></i>Attached Learning Materials
+                        </h5>
+                        <span class="badge bg-secondary-subtle border">Total: <%= materials.length %></span>
+                    </div>
+
+                    <% if (materials.length === 0) { %>
+                        <div class="text-center py-5">
+                            <div class="text-muted mb-2"><i class="bi bi-folder-x fs-1"></i></div>
+                            <h6 class="fw-bold">No materials added yet</h6>
+                            <p class="text-muted small mb-0">Use the form on the left to add video lectures or study resource URLs.</p>
+                        </div>
+                    <% } else { %>
+                        <div class="list-group list-group-flush border-top">
+                            <% materials.forEach((item, index) => { %>
+                                <div class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center bg-transparent border-bottom">
+                                    <div class="me-3 text-truncate">
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                            <span class="brand-icon-wrapper" style="width: 24px; height: 24px; font-size: 11px; border-radius: 6px;">
+                                                <%= index + 1 %>
+                                            </span>
+                                            <h6 class="fw-bold mb-0 text-truncate"><%= item.title %></h6>
+                                        </div>
+                                        <a href="<%= item.url %>" target="_blank" rel="noopener noreferrer" class="small text-indigo text-decoration-none text-truncate d-inline-block" style="max-width: 420px;">
+                                            <i class="bi bi-box-arrow-up-right me-1"></i><%= item.url %>
+                                        </a>
+                                    </div>
+                                    <form action="/trainer/course/<%= course.id %>/materials/delete/<%= item.id %>" method="POST" onsubmit="return confirm('Delete this material link?');" class="m-0 flex-shrink-0">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm rounded-circle p-2" title="Remove Link" style="width: 34px; height: 34px;">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            <% }); %>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="card shadow-lg border-0 rounded-4 p-4 p-md-5">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <a href="/trainer/dashboard" class="btn btn-outline-secondary btn-sm rounded-circle p-2" title="Back to Dashboard">
+                    <i class="bi bi-arrow-left"></i>
+                </a>
+                <div>
+                    <h3 class="fw-bold mb-0"><%= isEdit ? 'Edit Course' : 'Create New Course' %></h3>
+                    <p class="text-muted small mb-0"><%= isEdit ? 'Update your course details below' : 'Fill in the information to publish a new course' %></p>
+                </div>
+            </div>
+
+            <!-- Error Notification -->
+            <% if (error) { %>
+                <div class="alert alert-danger alert-dismissible fade show border-0 py-2 shadow-sm" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i><%= error %>
+                    <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button>
+                </div>
+            <% } %>
+
+            <!-- Course Form -->
+            <form action="<%= isEdit ? '/trainer/course/edit/' + course.id : '/trainer/course/new' %>" method="POST">
+                <div class="mb-3">
+                    <label for="title" class="form-label small">Course Title *</label>
+                    <input type="text" class="form-control" id="title" name="title" value="<%= course.title || '' %>" placeholder="e.g., Full Stack Web Development with Node.js" required>
+                </div>
+
+                <div class="mb-4">
+                    <label for="description" class="form-label small">Course Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="5" placeholder="Outline the course objectives, syllabus, topics covered..."><%= course.description || '' %></textarea>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                    <a href="/trainer/dashboard" class="btn btn-outline-secondary px-4 rounded-pill">Cancel</a>
+                    <button type="submit" class="btn btn-primary px-4 py-2 fw-semibold rounded-pill shadow">
+                        <i class="bi bi-check2-circle me-1"></i> <%= isEdit ? 'Update Course' : 'Publish Course' %>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
