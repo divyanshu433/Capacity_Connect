@@ -44,8 +44,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const speechBubble = document.getElementById('robotSpeechBubble');
 
     if (robotWrapper && robotHead && leftPupil && rightPupil) {
-        let isHovered = false;
-
         // Friendly quotes on click
         const funPhrases = [
             "I'm watching your cursor! 👀",

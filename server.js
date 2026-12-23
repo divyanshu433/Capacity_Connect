@@ -19,10 +19,9 @@ const PORT = process.env.PORT || 3000;
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-// 2. Middleware: Static files and body parsing
+// 2. Middleware: Static files and form body parsing
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: true })); // Parse HTML form submissions
-app.use(express.json());                         // Parse JSON payloads
 
 // 3. Middleware: Express Session
 app.use(session({
@@ -53,10 +52,7 @@ app.get('/', (req, res) => {
 
 // 7. 404 Not Found Handler
 app.use((req, res) => {
-    res.status(404).render('index', {
-        title: 'Page Not Found',
-        error: 'The requested page does not exist.'
-    });
+    res.status(404).send('404 - Page Not Found');
 });
 
 // 8. Start Server

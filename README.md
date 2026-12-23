@@ -38,13 +38,14 @@ Capacity Connect/
 ├── database/
 │   ├── schema.sql            # Table definitions with cascading foreign keys
 │   ├── init-db.js            # Automated script to initialize the database
-│   ├── test-db.js            # Diagnostic connection and table verifier
 │   └── seed.js               # Dynamic bcrypt administrator seeding script
 ├── middleware/
 │   └── auth.js               # Route guards: isAuthenticated, isAdmin, isTrainer, isStudent
 ├── public/
-│   └── css/
-│       └── style.css         # Custom application styles
+│   ├── css/
+│   │   └── style.css         # Custom dark/light theme styles
+│   └── js/
+│       └── main.js           # Theme toggle & cursor-tracking robot
 ├── routes/
 │   ├── authRoutes.js         # /login, /register, /logout
 │   ├── trainerRoutes.js      # /trainer/*
@@ -137,10 +138,7 @@ Run the automated initialization and seed commands:
 # 1. Create database and all 4 tables
 npm run init-db
 
-# 2. Verify database connection and tables
-npm run test-db
-
-# 3. Seed initial administrator account with bcrypt hash
+# 2. Seed initial administrator account with bcrypt hash
 npm run seed
 ```
 
@@ -157,5 +155,4 @@ Open **[http://localhost:3000](http://localhost:3000)** in your web browser.
 | Role | Email | Password | Access Path |
 | :--- | :--- | :--- | :--- |
 | **Admin** | `admin@capacityconnect.com` | `Admin@123` | `/login` &rarr; `/admin/dashboard` |
-| **Trainer** | `trainer@test.com` (or create via Register) | `Trainer@123` | `/login` &rarr; `/trainer/dashboard` |
-| **Student** | `student@test.com` (or create via Register) | `Student@123` | `/login` &rarr; `/student/dashboard` |
+| **Trainer / Student** | Register via `/register` | *(chosen at signup)* | `/login` &rarr; role dashboard |

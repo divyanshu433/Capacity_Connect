@@ -6,7 +6,6 @@
   "scripts": {
     "start": "node server.js",
     "init-db": "node database/init-db.js",
-    "test-db": "node database/test-db.js",
     "seed": "node database/seed.js"
   },
   "keywords": ["lms", "capacity-connect", "express", "ejs", "mysql"],
